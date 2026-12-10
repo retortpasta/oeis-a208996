@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=22pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,unicode-math,booktabs,longtable,array,calc}
+\usepackage{fancyhdr,xcolor,parskip,etoolbox,enumitem,titlesec,fancyvrb}
+\usepackage{hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=0.88]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{navy}{HTML}{163952}
+\definecolor{accent}{HTML}{026D71}
+\definecolor{ink}{HTML}{172A3A}
+\definecolor{faint}{HTML}{607888}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Yusuke Saito},pdftitle={A208996 / A ten-period count of five-bead necklaces}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentid}{OEIS A208996}
+\fancyhead[L]{\sffamily\footnotesize\color{faint} INTEGER SEQUENCES \enspace / \enspace RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\currentid}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint} YUSUKE SAITO \enspace / \enspace 10 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\footnotesize\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\setcounter{secnumdepth}{-1}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\AtBeginEnvironment{longtable}{\small}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\begin{document}\color{ink}
+\small
+\phantomsection\pdfbookmark[0]{A208996 / A ten-period count of five-bead necklaces}{paper}
+\begin{center}
+{\small\sffamily\color{accent} \href{https://oeis.org/A208996}{OEIS A208996} \quad / \quad \href{https://github.com/retortpasta/oeis-a208996/blob/main/verify.py}{Verification program} \quad / \quad \href{https://github.com/retortpasta/integer-sequence-proofs}{Collection}}\par
+{\Large\bfseries\color{navy} A ten-period count of five-bead necklaces}\par
+{\normalsize Yusuke Saito \quad {\small\sffamily\color{faint} AI-assisted with OpenAI Codex \enspace / \enspace Unrefereed}}\par
+\end{center}
+R. H. Hardin's \href{https://oeis.org/A208996}{OEIS A208996} counts cyclic words of length five on the integers from \(-n\) to \(n\). Their sum must vanish and consecutive letters must differ by at most \(n\) in absolute value, including the last and first letters. Identify rotations only. The entry lists an empirical recurrence and Colin Barker's empirical generating function (7 July 2018).
+
+\textbf{Theorem.} Writing \(a(n)\) for the count, put
+
+\[
+\begin{aligned}
+D(x)&=(1-x)^5(1+x)^2(1+x+x^2+x^3+x^4),\\
+N(x)&=3x+11x^2+22x^3+36x^4+39x^5\\
+&\quad +32x^6+25x^7+14x^8-x^{10}+x^{11}.
+\end{aligned}
+\]
+
+Then \(\sum_{n\ge1}a(n)x^n=N(x)/D(x)\). Its minimal eventual linear recurrence with constant coefficients has order 11. The count is a degree-four quasipolynomial of \textbf{least period 10}, even though the rotation group has order five.
+
+\subsection{Why fifty values suffice}
+
+Include \(a(0)=1\). For \(y\) in the hyperplane \(\sum_{i=0}^4 y_i=0\), define \(P\) by \(|y_i|\le1\) and \(|y_i-y_{i+1}|\le1\) with cyclic indices. Use the integer lattice on the hyperplane, identified with \(\mathbb Z^4\) by dropping the last coordinate. The origin is relatively interior, so the dimension is four. Let \(L(n)\) count the lattice points of \(nP\). Each nonidentity rotation fixes only the all-zero word. Burnside's lemma gives \(a(n)=(L(n)+4)/5\).
+
+At a vertex, four independent tight constraints together with the sum equation determine all coordinates. To enumerate them, adjoin a ground node \(g\) of value zero. Each tight equation prescribes a difference of \(+1\) or \(-1\) on an edge of the 5-cycle or on a spoke to \(g\). Four independent edges must form a forest, since a cycle gives a row dependence. There are two components. The component of \(g\) has forced integer values. Start the other at zero, propagate signed differences, then add a common shift to that component to make the total zero.
+
+The following finite certificate tests all \(\binom{10}{4}2^4=3360\) choices of edges and signs. Discard cycles, test all original inequalities and remove duplicates. Up to cyclic shift, reflection and simultaneous sign change the following representatives result.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Vertex & Orbit size & Denominator \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((-1,0,0,1,0)\) & 10 & 1 \\
+\((-1,-1/2,1/2,1,0)\) & 10 & 2 \\
+\((-3,2,-3,2,2)/5\) & 10 & 5 \\
+\end{longtable}
+
+By \href{https://www.maths.ed.ac.uk/~v1ranick/papers/beckrobins2.pdf}{Ehrhart's theorem for rational polytopes} (Beck and Robins, Section 3.7), \(L(n)\) has degree at most four on each residue class modulo 10. The same holds for \(a(n)\). The proposed full series \((D+N)/D\) is proper because the highest terms cancel. Its poles are tenth roots of unity of multiplicity at most five. By partial fractions its coefficients likewise have degree at most four on each residue class, starting at zero. Five agreements per class suffice.
+
+\newpage\subsection{Exact certificate}
+
+Fix the first three letters \(a,b,c\) satisfying their bounds and the first two adjacency tests. Put \(s=a+b+c\). The remaining letters are \(d\) and \(-s-d\). The five remaining bounds on these letters and adjacent differences say precisely
+
+\[
+\begin{aligned}
+d&\ge\max(-n,c-n,-s-n,-s-a-n,\lceil(-s-n)/2\rceil),\\
+d&\le\min(n,c+n,-s+n,-s-a+n,\lfloor(n-s)/2\rfloor).
+\end{aligned}
+\]
+
+Add the nonnegative integer interval lengths to obtain \(L(n)\). The included Python certificate verifies, using this count alone,
+
+\[
+D(x)\sum_{n=0}^{49}a(n)x^n \equiv D(x)+N(x)\pmod{x^{50}}.
+\]
+
+This proves the identity for every \(n\) by the preceding degree bound. Neither \(1\) nor \(-1\) is a zero of \(D+N\), and the sums of its coefficients in the five residue classes modulo five are not all equal. The latter test excludes divisibility by the irreducible fifth cyclotomic polynomial. Hence there is no cancellation. The reduced denominator gives the least recurrence order, and its poles force every quasiperiod to be divisible by two and five.
+
+\subsection{Scope and reproduction}
+
+Run \texttt{python3\ verify.py} with the standard library. The vertex enumeration and 50 coefficient checks are finite parts of the proof. Hardin's sequence dates to March 2012. A targeted search on 10 December 2026 by identifier, description and formula, including GitHub and indexed proof sites, located the empirical entry and no separate proof of this identity. This does not establish priority.
+\end{document}
